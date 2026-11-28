@@ -1,11 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="light">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="only light">
+    <script>try { if (JSON.parse(localStorage.getItem('lifepath.v1')).settings.theme == 'dark') { document.documentElement.dataset.mode = 'dark'; document.querySelector('meta[name=color-scheme]').content = 'dark' } } catch (e) { }</script>
     <meta name="theme-color" content="#245A43">
     <title>Artha – Live Today. Grow Tomorrow.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -18,7 +24,8 @@
                 <div class="wl">
                     <svg class="mk" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true">
                         <rect width="40" height="40" rx="10" fill="#245A43" />
-                        <path d="M11 29L20 10l9 19" fill="none" stroke="#D9EF9E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M11 29L20 10l9 19" fill="none" stroke="#D9EF9E" stroke-width="3.5"
+                            stroke-linecap="round" stroke-linejoin="round" />
                         <path d="M15.5 23h9" stroke="#D9EF9E" stroke-width="3.5" stroke-linecap="round" />
                     </svg>
                     <b>Artha</b>
@@ -41,7 +48,7 @@
                     stroke-linejoin="round" />
                 <path d="M15.5 23h9" stroke="#D9EF9E" stroke-width="3.5" stroke-linecap="round" />
             </svg><span><b class="logo">Artha</b><span class="tag">Live Today. Grow Tomorrow.</span></span></button>
-        <div class="sp"></div><button class="ic" data-go="notes" aria-label="Notifications">🔔<i id="bell"
+        <div class="sp"></div><button class="ic" id="mode" data-theme-toggle aria-label="Switch to dark theme"></button><button class="ic" data-go="notes" aria-label="Notifications">🔔<i id="bell"
                 hidden></i></button><button class="ic av2" id="av" data-go="profile"
             aria-label="Profile and settings">U</button>
     </header>
@@ -50,7 +57,9 @@
             </svg>Home</button><button data-go="manage"><svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="5" y="3" width="14" height="18" rx="2" />
                 <path d="M9 8h6M9 12h6M9 16h4" />
-            </svg>Manage</button><button class="add" data-add aria-label="Add expense or income"><i>+</i><span>Add</span></button><button data-go="grow"><svg viewBox="0 0 24 24" aria-hidden="true">
+            </svg>Manage</button><button class="add" data-add
+            aria-label="Add expense or income"><i>+</i><span>Add</span></button><button data-go="grow"><svg
+                viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
             </svg>Invest</button><button data-go="enjoy"><svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" />
@@ -67,6 +76,7 @@
     </main>
     <dialog id="dlg"></dialog>
     <dialog id="add" class="sheet" aria-label="Add transaction"></dialog>
+    <dialog id="dp" class="dp" aria-label="Pick a date"></dialog>
     <div id="toast" role="status" aria-live="polite"></div>
     <script src="code.js"></script>
 </body>
